@@ -2,7 +2,7 @@
 
 | 제품 | 버전 | 최종 수정 | 관련 가설 |
 |---|---|---|---|
-| AdPrice | 0.4 | 2026-12-12 | 전체 |
+| AdPrice | 0.5 | 2026-12-12 | 전체 |
 
 선택 원칙: ① 2주 내 첫 사용자 도달 ② 분석 이벤트 심기 쉬움 ③ Feature Flag 가능 ④ 팀이 이미 아는 것 ⑤ 무료/종량제 시작
 
@@ -23,7 +23,7 @@ flowchart LR
 
 ## 2. 계층별 스택
 
-가격과 무료 한도는 **PostHog·Tally·GitHub Pages만 2026-12-12에 공식 화면으로 확인**했고 나머지는 미확인이다. 제출 전 각 공식 페이지에서 확인하고 날짜를 고쳐 쓴다.
+가격과 무료 한도는 **PostHog·Tally·GitHub Pages·GitHub Actions만 2026-12-12에 공식 화면으로 확인**했고 나머지(Google Workspace)는 미확인이다. 제출 전 각 공식 페이지에서 확인하고 날짜를 고쳐 쓴다.
 
 | 계층 | 선택 | 선택 근거 (MVP 관점) | 검토한 대안 | 월 비용 (예상) | 리스크 / 전환 조건 |
 |---|---|---|---|---|---|
@@ -37,7 +37,7 @@ flowchart LR
 | 설문·인터뷰 수집 | Tally 폼 + Google Sheets | 코드 없이 0.5일에 적정성 응답을 수집 (원칙 ①) | Google Forms (동일 기능, 분기 로직 약함), 앱 내 위젯만 (MS0에는 개발 비용) | $0 (무료 플랜: 폼·응답 무제한이고 Google Sheets 연동 포함, 2026-12-12 https://tally.so/pricing 화면에서 직접 확인. 단 "fair usage guidelines 안에서"라는 조건의 세부 기준은 미확인) | fair usage 기준을 넘으면 제한될 수 있음. 응답 100건 이상이면 앱 내 위젯 이벤트로 일원화 |
 | 내보내기 | 브라우저 인쇄 CSS `@media print` + 복사 버튼 | 가장 싼 방법으로 "들고 나가는가"(H3)만 검증. 구축 2일 | html2canvas + jsPDF (제안서 계획 — 한글 폰트 임베딩과 긴 표 분할 비용), 서버 PDF 생성 | $0 | M3 ≥ 30%이고 "파일로 받고 싶다"가 3건 이상이면 파일 생성 도입 |
 | 테스트 | Vitest (`tests/calculator.test.ts`) | 계산이 틀리면 신뢰 가설이 바로 깨지므로 경계값 테스트 유지 | Jest (설정 더 무거움) | $0 | 컴포넌트 테스트가 필요하면 Testing Library 추가 |
-| CI/CD | GitHub Actions (`ci.yml`, `validate-prd.yml`, `metrics.yml`) | 이미 사용 중. PR마다 테스트와 PRD 검증 실행 | CircleCI 등 외부 CI (연동 비용만 증가) | $0 (공개 저장소 무료 — 확인 필요: https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions, 2026-12-12 미확인) | 저장소가 비공개가 되면 사용 분량 한도를 확인 |
+| CI/CD | GitHub Actions (`ci.yml`, `validate-prd.yml`, `metrics.yml`) | 이미 사용 중. PR마다 테스트와 PRD 검증 실행 | CircleCI 등 외부 CI (연동 비용만 증가) | $0 (2026-12-12 https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions 에서 직접 확인: 공개 저장소의 표준 GitHub 호스팅 러너는 무료이고 포함 사용량을 차감하지 않음) | 저장소가 비공개가 되면 GitHub Free는 월 12달러 상당 포함 사용량(표준 Linux 2코어 분당 0.006달러, 약 2,000분)을 쓰고 결제 수단이 없으면 초과 시 실행이 막힘. 아티팩트 저장소는 500MB, 캐시는 저장소당 10GB |
 
 ### ADR-1: 백엔드·DB·인증 없이 정적 사이트로 시작
 - 상황: 1인, 주 15시간, 계산은 입력만으로 끝나고 MVP의 모든 가설(H2·H3)은 서버 없이 측정 가능
