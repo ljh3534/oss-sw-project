@@ -2,7 +2,7 @@
 
 | 제품 | 버전 | 최종 수정 | 관련 가설 |
 |---|---|---|---|
-| AdPrice | 0.1 | 2026-12-12 | 전체 |
+| AdPrice | 0.2 | 2026-12-12 | 전체 |
 
 선택 원칙: ① 2주 내 첫 사용자 도달 ② 분석 이벤트 심기 쉬움 ③ Feature Flag 가능 ④ 팀이 이미 아는 것 ⑤ 무료/종량제 시작
 
@@ -23,7 +23,7 @@ flowchart LR
 
 ## 2. 계층별 스택
 
-가격과 무료 한도는 모두 **2026-12-12 기준 미확인**이다. 제출 전 각 공식 페이지에서 확인하고 날짜를 고쳐 쓴다.
+가격과 무료 한도는 **PostHog만 2026-12-12에 공식 화면으로 확인**했고 나머지는 미확인이다. 제출 전 각 공식 페이지에서 확인하고 날짜를 고쳐 쓴다.
 
 | 계층 | 선택 | 선택 근거 (MVP 관점) | 검토한 대안 | 월 비용 (예상) | 리스크 / 전환 조건 |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@ flowchart LR
 | 데이터 | 사용 안 함 (계수는 저장소 JSON, 실험 응답은 Google Sheets) | 저장할 사용자 데이터가 없고 인터뷰 응답은 시트로 충분 | SQLite·Postgres (쿼리할 데이터 없음), Airtable (시트와 차이 없음) | $0 (Google 개인 계정 무료 — 확인 필요: https://workspace.google.com/pricing, 2026-12-12 미확인) | 응답이 200건을 넘거나 코호트 SQL이 필요하면 PostHog로 통합 |
 | 인증 | 사용 안 함 | 계정 없는 익명 사용이 활성화에 유리하고 PII를 수집하지 않음 (원칙 ① + 개인정보) | Supabase Auth, 소셜 로그인 (저장 기능이 없어 이점 없음) | $0 | 이력 저장·유료 기능이 In으로 올라올 때 도입 |
 | 호스팅 / 배포 | GitHub Pages (Actions 배포, ADR-0004) | 이미 배포돼 있고 테스트를 통과한 빌드만 배포됨. 무료 | Vercel·Cloudflare Pages (PR Preview는 좋으나 이미 해결된 문제), Netlify | $0 (확인 필요: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits, 2026-12-12 미확인) | 서버 함수가 필요해지면 Cloudflare Pages Functions 등으로 이전 |
-| 분석 · 실험 | PostHog Cloud (이벤트 + 코호트 + Feature Flag) | M2~M5 이벤트와 7일 코호트, 계수 A/B(Feature Flag)를 한 도구에서 처리 (원칙 ②③) | GA4 (제품 내 이벤트·Feature Flag 부적합), Plausible (코호트 약함), 자체 이벤트 로그 (개발 비용) | $0 (무료 한도 확인 필요: https://posthog.com/pricing, 2026-12-12 미확인) | 무료 한도 초과 시 이벤트 샘플링 또는 자체 호스팅 검토 |
+| 분석 · 실험 | PostHog Cloud (이벤트 + 코호트 + Feature Flag) | M2~M5 이벤트와 7일 코호트, 계수 A/B(Feature Flag)를 한 도구에서 처리 (원칙 ②③) | GA4 (제품 내 이벤트·Feature Flag 부적합), Plausible (코호트 약함), 자체 이벤트 로그 (개발 비용) | $0 (무료 플랜은 카드 없이 사용, 2026-12-12 https://posthog.com/pricing 화면에서 직접 확인. 단 월 이벤트 무료 한도 숫자는 확인한 화면에 없어 미확인) | 카드를 등록하지 않으면 무료 한도에서 사용이 멈춤(과금 없음). 한도에 닿으면 이벤트 샘플링 또는 자체 호스팅 검토. 무료 플랜은 프로젝트 1개·데이터 보관 1년 |
 | 설문·인터뷰 수집 | Tally 폼 + Google Sheets | 코드 없이 0.5일에 적정성 응답을 수집 (원칙 ①) | Google Forms (동일 기능, 분기 로직 약함), 앱 내 위젯만 (MS0에는 개발 비용) | $0 (확인 필요: https://tally.so/pricing, 2026-12-12 미확인) | 응답 100건 이상이면 앱 내 위젯 이벤트로 일원화 |
 | 내보내기 | 브라우저 인쇄 CSS `@media print` + 복사 버튼 | 가장 싼 방법으로 "들고 나가는가"(H3)만 검증. 구축 2일 | html2canvas + jsPDF (제안서 계획 — 한글 폰트 임베딩과 긴 표 분할 비용), 서버 PDF 생성 | $0 | M3 ≥ 30%이고 "파일로 받고 싶다"가 3건 이상이면 파일 생성 도입 |
 | 테스트 | Vitest (`tests/calculator.test.ts`) | 계산이 틀리면 신뢰 가설이 바로 깨지므로 경계값 테스트 유지 | Jest (설정 더 무거움) | $0 | 컴포넌트 테스트가 필요하면 Testing Library 추가 |
