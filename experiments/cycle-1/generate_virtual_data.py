@@ -5,8 +5,8 @@ Cycle 1 가상 데이터 생성 스크립트 (E1 — H2 검증, 보조 H1)
 !! 이 데이터는 실제 사람에게서 수집한 것이 아니다 — 가상 데이터다 !!
 
 생성 근거 (모형 가정 — 실제 시장 사실이 아님):
-  1. 참가자 8명(P1~P8)의 프로필(플랫폼·팔로워·좋아요·댓글·카테고리·콘텐츠 유형)을 직접 정했다.
-     광고주 측 4명(P1~P4)은 "협업해 본 계정", 인플루언서·소속사 측 4명(P5~P8)은 "본인/담당 계정"을 넣는다.
+  1. 참가자 8명(U1~U8)의 프로필(플랫폼·팔로워·좋아요·댓글·카테고리·콘텐츠 유형)을 직접 정했다.
+     광고주 측 4명(U1~U4)은 "협업해 본 계정", 인플루언서·소속사 측 4명(U5~U8)은 "본인/담당 계정"을 넣는다.
   2. 계산기 결과(min/max/estimate)는 src/calculator.ts 와 src/coefficients.json 의 공식을 그대로 재현해 계산했다.
   3. 각 참가자가 "실제로 지불/수령해 본 금액"은 estimate 에 ratio 를 곱해 만들었다. ratio 는 아래 PROFILES 에 있는
      가정값이며, "릴스·스토리의 현금 단가는 낮고 협찬은 제품 제공이 많다 / 유튜브 영상·큰 계정은 공식보다 비싸다"는
@@ -56,14 +56,14 @@ def calc(p):
 # side: A=광고주 측, B=인플루언서·소속사 측.  problem: 단가 기준 부재를 겪는 빈도(H1 보조 질문, M1)
 # ratio: 가정 — 실제 지불/수령 금액 ÷ 계산기 estimate
 PROFILES = [
-    dict(id="P1", side="A", role="개인 카페 사장", platform="instagram", followers=30000, likes=1000, comments=100, category="food", content="feed", ratio=0.98, problem="자주"),
-    dict(id="P2", side="A", role="뷰티 소상공인", platform="instagram", followers=80000, likes=1800, comments=200, category="beauty", content="reels", ratio=0.62, problem="매번"),
-    dict(id="P3", side="A", role="대학 동아리 홍보 담당", platform="instagram", followers=12000, likes=190, comments=26, category="life", content="story", ratio=0.50, problem="가끔"),
-    dict(id="P4", side="A", role="중소 브랜드 마케터", platform="instagram", followers=50000, likes=1300, comments=150, category="tech", content="feed", ratio=1.05, problem="자주"),
-    dict(id="P5", side="B", role="뷰티 인플루언서", platform="instagram", followers=40000, likes=1850, comments=250, category="beauty", content="reels", ratio=0.70, problem="매번"),
-    dict(id="P6", side="B", role="푸드 인플루언서", platform="instagram", followers=15000, likes=950, comments=130, category="food", content="feed", ratio=1.00, problem="자주"),
-    dict(id="P7", side="B", role="테크 유튜버", platform="youtube", followers=120000, likes=3600, comments=600, category="tech", content="video", ratio=1.55, problem="매번"),
-    dict(id="P8", side="B", role="라이프 계정 소속사 매니저", platform="instagram", followers=300000, likes=3000, comments=500, category="life", content="reels", ratio=1.40, problem="자주"),
+    dict(id="U1", side="A", role="개인 카페 사장", platform="instagram", followers=30000, likes=1000, comments=100, category="food", content="feed", ratio=0.98, problem="자주"),
+    dict(id="U2", side="A", role="뷰티 소상공인", platform="instagram", followers=80000, likes=1800, comments=200, category="beauty", content="reels", ratio=0.62, problem="매번"),
+    dict(id="U3", side="A", role="대학 동아리 홍보 담당", platform="instagram", followers=12000, likes=190, comments=26, category="life", content="story", ratio=0.50, problem="가끔"),
+    dict(id="U4", side="A", role="중소 브랜드 마케터", platform="instagram", followers=50000, likes=1300, comments=150, category="tech", content="feed", ratio=1.05, problem="자주"),
+    dict(id="U5", side="B", role="뷰티 인플루언서", platform="instagram", followers=40000, likes=1850, comments=250, category="beauty", content="reels", ratio=0.70, problem="매번"),
+    dict(id="U6", side="B", role="푸드 인플루언서", platform="instagram", followers=15000, likes=950, comments=130, category="food", content="feed", ratio=1.00, problem="자주"),
+    dict(id="U7", side="B", role="테크 유튜버", platform="youtube", followers=120000, likes=3600, comments=600, category="tech", content="video", ratio=1.55, problem="매번"),
+    dict(id="U8", side="B", role="라이프 계정 소속사 매니저", platform="instagram", followers=300000, likes=3000, comments=500, category="life", content="reels", ratio=1.40, problem="자주"),
 ]
 
 rows = []

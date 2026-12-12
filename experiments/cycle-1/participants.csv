@@ -1,9 +1,9 @@
 participant,side,role,platform,followers,engagement_pct,category,content_type,calc_min,calc_max,reported_actual_price,actual_in_range,verdict,problem_frequency,is_virtual
-P1,A,개인 카페 사장,instagram,30000,3.67,food,feed,437580,592020,505000,예,적정,자주,TRUE
-P2,A,뷰티 소상공인,instagram,80000,2.5,beauty,reels,1909440,2583360,1393000,아니오,높음,매번,TRUE
-P3,A,대학 동아리 홍보 담당,instagram,12000,1.8,life,story,55080,74520,32000,아니오,높음,가끔,TRUE
-P4,A,중소 브랜드 마케터,instagram,50000,2.9,tech,feed,879750,1190250,1087000,예,적정,자주,TRUE
-P5,B,뷰티 인플루언서,instagram,40000,5.25,beauty,reels,827424,1119456,681000,아니오,높음,매번,TRUE
-P6,B,푸드 인플루언서,instagram,15000,7.2,food,feed,269280,364320,317000,예,적정,자주,TRUE
-P7,B,테크 유튜버,youtube,120000,3.5,tech,video,7685496,10398024,14015000,아니오,낮음,매번,TRUE
-P8,B,라이프 계정 소속사 매니저,instagram,300000,1.17,life,reels,7458750,10091250,12285000,아니오,낮음,자주,TRUE
+U1,A,개인 카페 사장,instagram,30000,3.67,food,feed,437580,592020,505000,예,적정,자주,TRUE
+U2,A,뷰티 소상공인,instagram,80000,2.5,beauty,reels,1909440,2583360,1393000,아니오,높음,매번,TRUE
+U3,A,대학 동아리 홍보 담당,instagram,12000,1.8,life,story,55080,74520,32000,아니오,높음,가끔,TRUE
+U4,A,중소 브랜드 마케터,instagram,50000,2.9,tech,feed,879750,1190250,1087000,예,적정,자주,TRUE
+U5,B,뷰티 인플루언서,instagram,40000,5.25,beauty,reels,827424,1119456,681000,아니오,높음,매번,TRUE
+U6,B,푸드 인플루언서,instagram,15000,7.2,food,feed,269280,364320,317000,예,적정,자주,TRUE
+U7,B,테크 유튜버,youtube,120000,3.5,tech,video,7685496,10398024,14015000,아니오,낮음,매번,TRUE
+U8,B,라이프 계정 소속사 매니저,instagram,300000,1.17,life,reels,7458750,10091250,12285000,아니오,낮음,자주,TRUE
