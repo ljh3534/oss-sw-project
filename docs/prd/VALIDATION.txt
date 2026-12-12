@@ -17,6 +17,7 @@ ok    [riskiest] MS0가 1순위 가설 H2 를 검증
 ok    [mvp-out] Out 항목 사유 검사 완료
 ok    [team] FTE·담당 마일스톤 검사 완료
 ok    [events] 04/05 이벤트 이름 일치 (4개)
+ok    [owner] 09 담당 ↔ 07 역할명 일치
 
-결과: FAIL 0 · WARN 1 · ok 16
+결과: FAIL 0 · WARN 1 · ok 17
 => 통과

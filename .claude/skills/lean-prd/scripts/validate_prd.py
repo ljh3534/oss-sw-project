@@ -26,11 +26,13 @@ validate_prd.py — lean-prd 스킬이 생성한 docs/prd/ 의 *형식*을 검�
   → 이것들은 SKILL.md 4단계(교차 참조 검사)에서 사람이/모델이 확인한다.
 
 커스텀 규칙 (Part A-3, 2026-10-29 추가):
-    - [threshold] 06 §3 통과 임계값이 05 §2 같은 M#의 목표 숫자를 포함하는지, 실패 < 통과인지
+    - [threshold] 06 §3 통과 임계값의 대표값(첫 숫자)이 05 §2 같은 M#의 목표 대표값과 같은지, 실패 < 통과인지
     - [riskiest]  09 MS0의 검증 가설이 01 §4 1순위 가설인지
     - [mvp-out]   03 §3 Out 항목마다 다시 볼 조건(비고)이 있는지
     - [team]      07 §1 역할마다 숫자 FTE와 MS# 담당 마일스톤이 있는지
     - [events]    04 §3과 05 §4의 이벤트 이름이 같은 집합인지
+    - [owner]     09 마일스톤 상세의 '담당:' 역할명이 07 §1 역할 표에 있는 이름인지 (2026-12-12 추가 —
+                  AdPrice PRD 1차 초안에서 09 MS3의 '일회성 디자인 외주'가 07의 '디자인'과 달라 실제로 걸렸다)
 
 ID 네임스페이스: 가설 H#, 지표 M#, 실험 E#, 마일스톤 MS#, Pivot 옵션 P#, 트리거 T#.
   (지표와 마일스톤을 둘 다 M#로 쓰면 "M2 ≥ 50%"가 지표인지 마일스톤인지 읽을 수 없어 분리한다.)
@@ -378,9 +380,11 @@ def rule_threshold_matches_target(prd: Path, r: Report) -> None:
     06 임계값을 그대로 두는 일이 가장 흔하다. 그러면 cycle 모드에서 어느 숫자로 판단할지 갈린다.
     """
     targets: dict[str, set[str]] = {}
+    row_target: dict[str, str] = {}
     for row in table_rows(section(read(prd, "05-metrics.md"), "## 2. AARRR 지표")):
         if len(row) >= 6 and M_ID_RE.fullmatch(row[0]):
             targets[row[0]] = _numbers(row[5])
+            row_target[row[0]] = row[5]
     rows = table_rows(section(read(prd, "06-experiment-plan.md"), "## 3. 판단 기준"))
     if not rows:
         r.fail("[threshold] 06 §3 판단 기준 표를 찾지 못함")
@@ -398,8 +402,12 @@ def rule_threshold_matches_target(prd: Path, r: Report) -> None:
         if mid not in targets:
             r.fail(f"[threshold] 06 §3 '{exp}': {mid} 가 05 §2 지표 표에 없음")
             continue
-        if targets[mid] and not (targets[mid] & _numbers(pass_cell)):
-            r.fail(f"[threshold] 06 §3 '{exp}': 통과 ≥ '{pass_cell}' 가 05 {mid} 목표 숫자 {sorted(targets[mid])} 와 다름")
+        # 첫 숫자(대표값)끼리 비교한다. 집합 교집합으로 비교하면 "60% (8명 중 5명)"과 "50% (4/8)"처럼
+        # 표본 수 8이 겹치기만 해도 통과해 버린다 (2026-12-12 변이 테스트에서 실제로 놓쳤다).
+        t_first = NUM_TOKEN_RE.search(row_target.get(mid, ""))
+        p_first = NUM_TOKEN_RE.search(pass_cell)
+        if t_first and not (p_first and float(p_first.group()) == float(t_first.group())):
+            r.fail(f"[threshold] 06 §3 '{exp}': 통과 ≥ '{pass_cell}' 의 대표값이 05 {mid} 목표 '{row_target[mid]}' 의 대표값과 다름")
         p_nums = [float(n) for n in NUM_TOKEN_RE.findall(pass_cell)]
         f_nums = [float(n) for n in NUM_TOKEN_RE.findall(fail_cell)]
         if p_nums and f_nums and f_nums[-1] > p_nums[-1]:
@@ -485,12 +493,40 @@ def rule_events_match(prd: Path, r: Report) -> None:
         r.ok(f"[events] 04/05 이벤트 이름 일치 ({len(e05)}개)")
 
 
+def rule_owner_names_match(prd: Path, r: Report) -> None:
+    """[커스텀 6] 09 각 MS 블록의 '담당:' 역할명이 07 §1 역할 표의 역할명과 같은지.
+
+    SKILL.md 4단계 6번 검사를 자동화한 것. 담당 이름이 07과 다르면 "누가 하는가"를 07에서 찾을 수 없어
+    역할별 FTE·충원 상태와 마일스톤이 연결되지 않는다. 괄호 안 설명은 무시하고 쉼표로 역할을 나눈다.
+    """
+    roles = {row[0] for row in table_rows(section(read(prd, "07-team.md"), "## 1. 역할과 책임")) if row}
+    if not roles:
+        r.fail("[owner] 07 §1 역할 표를 찾지 못함")
+        return
+    blocks = re.split(r"^### (MS\d)", section(read(prd, "09-milestones.md"), "## 2. 마일스톤 상세"), flags=re.M)
+    bad = []
+    for mid, body in zip(blocks[1::2], blocks[2::2]):
+        m = re.search(r"^- 담당\s*:\s*(.*)", body, flags=re.M)
+        if not m:
+            r.fail(f"[owner] {mid}: '담당:' 줄 없음")
+            continue
+        for name in re.split(r",", re.sub(r"\([^)]*\)", "", m.group(1))):
+            name = name.strip()
+            if name and name not in roles:
+                bad.append(f"{mid}:'{name}'")
+    if bad:
+        r.fail(f"[owner] 09 담당 역할명이 07 §1 역할 표에 없음 → {', '.join(bad)} (07 역할명: {', '.join(sorted(roles))})")
+    else:
+        r.ok("[owner] 09 담당 ↔ 07 역할명 일치")
+
+
 CUSTOM_RULES: list = [
     rule_threshold_matches_target,
     rule_ms0_is_riskiest,
     rule_mvp_out_has_reason,
     rule_team_fte_and_milestone,
     rule_events_match,
+    rule_owner_names_match,
 ]
 
 # ---------------------------------------------------------------------------
