@@ -42,6 +42,10 @@ npm test        # 단위 테스트
 |---|---|
 | [PROPOSAL.md](PROPOSAL.md) | 프로젝트 제안서 (문제 정의, 기술 스택, 16주 마일스톤) |
 | [PRD.md](PRD.md) | 상세 요구사항 및 계산 로직 |
+| [docs/prd/](docs/prd/00-overview.md) | **과제 5** — `lean-prd` Skill이 생성한 린스타트업 PRD 12종(가설·MVP·지표·실험·팀·스택·마일스톤·Pivot·BML 로그)과 `VALIDATION.txt` |
+| [.claude/skills/lean-prd/](.claude/skills/lean-prd/SKILL.md) | 과제 5 Skill (`python3 .claude/skills/lean-prd/scripts/validate_prd.py docs/prd`로 검증) |
+| [experiments/cycle-1/](experiments/cycle-1/README.md) | 과제 5 BML 사이클 1 증빙 (**가상 데이터**) |
+| [docs/skill-session.md](docs/skill-session.md) · [RETROSPECTIVE.md](RETROSPECTIVE.md) | 과제 5 Skill 호출 기록과 회고 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 방법, 브랜치 전략, 커밋 컨벤션 |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 행동 강령 |
 | [SECURITY.md](SECURITY.md) | 보안 취약점 신고 |
