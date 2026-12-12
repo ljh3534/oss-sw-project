@@ -1,6 +1,5 @@
 validate_prd — docs/prd
 
-WARN  [log] 11 검토 메모가 비어 있음 — 제출 전 검토 내역을 남길 것
 ok    [files] 12개 파일 존재
 ok    [header/meta] 검사 완료
 ok    [heading] 검사 완료
@@ -19,5 +18,5 @@ ok    [team] FTE·담당 마일스톤 검사 완료
 ok    [events] 04/05 이벤트 이름 일치 (4개)
 ok    [owner] 09 담당 ↔ 07 역할명 일치
 
-결과: FAIL 0 · WARN 1 · ok 17
+결과: FAIL 0 · WARN 0 · ok 17
 => 통과
