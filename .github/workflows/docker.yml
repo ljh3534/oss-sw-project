@@ -1,0 +1,33 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t adprice:ci .
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8080:80 adprice:ci
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8080/healthz
+          curl -fsS http://localhost:8080/ | grep -q AdPrice
+      - name: Push to GHCR
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in latest "${GITHUB_SHA::7}"; do
+            docker tag adprice:ci "ghcr.io/$GITHUB_REPOSITORY:$tag"
+            docker push "ghcr.io/$GITHUB_REPOSITORY:$tag"
+          done

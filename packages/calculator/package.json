@@ -1,0 +1,11 @@
+{
+  "name": "@ljh3534/adprice-calculator",
+  "version": "1.0.0",
+  "description": "인플루언서 광고 단가 계산 공식",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": { "types": "./dist/calculator.d.ts", "default": "./dist/calculator.js" } },
+  "files": ["dist"],
+  "repository": { "type": "git", "url": "git+https://github.com/ljh3534/oss-sw-project.git", "directory": "packages/calculator" },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" }
+}

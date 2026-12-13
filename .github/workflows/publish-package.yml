@@ -1,0 +1,28 @@
+name: Publish package
+
+on:
+  push:
+    tags: ["pkg-v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-project
+      - run: npm test && npm run build:pkg
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: "@ljh3534"
+      - working-directory: packages/calculator
+        run: |
+          npm version "${GITHUB_REF_NAME#pkg-v}" --no-git-tag-version --allow-same-version
+          npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

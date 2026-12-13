@@ -1,0 +1,12 @@
+[
+ {"id":"P01","who":"첫 협찬을 앞둔 뷰티 대학생","input":{"platform":"instagram","followerCount":3200,"engagementRate":7.5,"category":"beauty","contentType":"feed"}},
+ {"id":"P02","who":"동네 카페 사장(광고주)","input":{"platform":"instagram","followerCount":12000,"engagementRate":4,"category":"food","contentType":"reels"}},
+ {"id":"P03","who":"MCN 3년차 매니저","input":{"platform":"youtube","followerCount":350000,"engagementRate":3.2,"category":"tech","contentType":"video"}},
+ {"id":"P04","who":"인디 화장품 브랜드 마케터","input":{"platform":"instagram","followerCount":48000,"engagementRate":2.1,"category":"beauty","contentType":"reels"}},
+ {"id":"P05","who":"헬스 트레이너 크리에이터","input":{"platform":"instagram","followerCount":87000,"engagementRate":0.8,"category":"life","contentType":"story"}},
+ {"id":"P06","who":"IT 리뷰 유튜버","input":{"platform":"youtube","followerCount":24000,"engagementRate":5.5,"category":"tech","contentType":"video"}},
+ {"id":"P07","who":"숏폼 댄스 크리에이터","input":{"platform":"tiktok","followerCount":210000,"engagementRate":9,"category":"beauty","contentType":"reels"}},
+ {"id":"P08","who":"여행 블로거 겸 인스타그래머","input":{"platform":"instagram","followerCount":15500,"engagementRate":3,"category":"life","contentType":"feed"}},
+ {"id":"P09","who":"대기업 광고대행사 AE","input":{"platform":"instagram","followerCount":1200000,"engagementRate":1.4,"category":"beauty","contentType":"feed"}},
+ {"id":"P10","who":"육아 계정을 운영하는 부모","input":{"platform":"instagram","followerCount":6800,"engagementRate":6.2,"category":"life","contentType":"story"}}
+]

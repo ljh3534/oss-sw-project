@@ -1,0 +1,25 @@
+# 30분마다 라이브 URL을 확인하고 실패하면 이슈를 연다. 저장소 변수 HEALTHCHECK_URL 필요.
+name: Health check
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    if: vars.HEALTHCHECK_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          URL: ${{ vars.HEALTHCHECK_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if curl -fsS --retry 3 --max-time 10 "$URL" | tee -a "$GITHUB_STEP_SUMMARY" | grep -q '"status":"ok"'; then exit 0; fi
+          TITLE="[장애] 헬스체크 실패"
+          N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number -q '.[0].number')
+          [ -n "$N" ] || gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body "$URL 응답 실패 — run $GITHUB_RUN_ID"
+          exit 1
