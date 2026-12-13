@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pkg": "vite build -c vite.pkg.config.ts && tsc src/calculator.ts --declaration --emitDeclarationOnly --resolveJsonModule --module esnext --moduleResolution bundler --target es2022 --strict --outDir packages/calculator/dist && cp src/coefficients.json packages/calculator/dist/",
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",

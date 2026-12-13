@@ -48,6 +48,7 @@ jobs:
               - 'tests/**'
               - 'scripts/**'
               - 'index.html'
+              - 'api/**'
               - 'package.json'
               - 'package-lock.json'
               - '*.config.*'

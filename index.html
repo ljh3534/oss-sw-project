@@ -16,12 +16,20 @@
         <label>평균 댓글 <input name="avgComments" type="number" min="0" value="100" required /></label>
         <label>카테고리 <select name="category" id="category"></select></label>
         <label>콘텐츠 유형 <select name="contentType" id="contentType"></select></label>
-        <button type="submit">계산하기</button>
+        <button type="submit" id="submit">계산하기</button>
       </form>
       <p id="error" role="alert" class="error" hidden></p>
       <section id="result" hidden aria-live="polite">
         <h2>예상 단가</h2>
         <p class="range"><span id="min"></span> ~ <span id="max"></span></p>
+        <p id="range-hint" hidden>범위는 예상 단가의 ±보정값입니다. 실제 금액은 협상 조건에 따라 달라집니다.</p>
+        <button type="button" id="copy-quote" hidden>견적 복사</button>
+        <p id="feedback" hidden>이 금액은?
+          <button type="button" data-feedback="fair">적정</button>
+          <button type="button" data-feedback="high">높음</button>
+          <button type="button" data-feedback="low">낮음</button>
+          <span id="feedback-done" role="status"></span>
+        </p>
         <h3>계산 근거</h3>
         <table>
           <thead><tr><th>단계</th><th>계수</th><th>금액</th></tr></thead>

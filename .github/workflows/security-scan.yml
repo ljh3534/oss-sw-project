@@ -1,0 +1,46 @@
+name: Security scan
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["package.json", "package-lock.json", ".github/workflows/security-scan.yml"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: npm audit report
+        run: |
+          npm audit --json > audit.json || true
+          {
+            echo "## npm audit — $(date -u +%F) (${GITHUB_SHA::7})"
+            jq -r '.metadata.vulnerabilities | "critical \(.critical) / high \(.high) / moderate \(.moderate) / low \(.low)"' audit.json
+            echo
+            jq -r '.vulnerabilities | to_entries[] | "- \(.key): \(.value.severity) (fix: \(.value.fixAvailable != false))"' audit.json
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: security-report
+          path: |
+            audit.json
+            report.md
+      - name: Create or update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[보안 스캔] npm audit 리포트"
+          N=$(gh issue list --state open --search "$TITLE in:title" --json number -q '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file report.md
+          else gh issue create --title "$TITLE" --body-file report.md; fi
