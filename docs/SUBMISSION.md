@@ -54,15 +54,18 @@
 - 패키지: [packages/calculator](../packages/calculator) · [publish-package.yml](../.github/workflows/publish-package.yml) (`pkg-v1.0.0`, `pkg-v1.0.1`)
 - Docker: [Dockerfile](../Dockerfile) · [docker.yml](../.github/workflows/docker.yml)
 - 의존성 보안: [dependabot.yml](../.github/dependabot.yml) · [자동 머지](../.github/workflows/dependabot-automerge.yml) · [npm audit 이슈 리포트](../.github/workflows/security-scan.yml)
+- 실행 결과: [npm 패키지 1.0.0 → 1.0.1](https://github.com/ljh3534/oss-sw-project/pkgs/npm/adprice-calculator) · [컨테이너 이미지](https://github.com/ljh3534/oss-sw-project/pkgs/container/oss-sw-project) · [보안 리포트 이슈](https://github.com/ljh3534/oss-sw-project/issues/44) · [자동 머지 예 #49](https://github.com/ljh3534/oss-sw-project/pull/49)
 
 ## 10주차 — 멀티 플랫폼 배포 자동화
 - [배포 전략](deploy-strategy.md) · [vercel.json](../vercel.json) · [서버리스 health](../api/health.js) · [healthcheck.yml](../.github/workflows/healthcheck.yml)
+- 라이브: https://oss-sw-project.vercel.app ([/api/health](https://oss-sw-project.vercel.app/api/health)) · [PR 프리뷰 예 #43](https://github.com/ljh3534/oss-sw-project/pull/43) · [헬스체크 실행](https://github.com/ljh3534/oss-sw-project/actions/runs/49085991226)
 
 ## 11주차 — Feature Flags 및 점진적 배포
 - [설명](feature-flags.md) · [flags.ts](../src/flags.ts) · [experiment.ts](../src/experiment.ts) · [events.ts](../src/events.ts) · [rollout.ts](../src/rollout.ts) · [실험 로그(가상)](../experiments/cycle-2/README.md)
 
 ## 12주차 — Shift-Left 테스트 자동화
 - [TDD 로그](tdd/log.md) · [tests/](../tests) · CI의 Coverage report 잡 (라인 90% 임계값)
+- 테스트 우선 커밋 이력: [PR #43의 Commits](https://github.com/ljh3534/oss-sw-project/pull/43/commits) (main에는 squash 병합) · [CI 결과](https://github.com/ljh3534/oss-sw-project/actions/runs/49085843637)
 
 ## 13주차 — Lean Startup 실험 운영
 - [실험 문서·데이터·결정 (가상 데이터)](../experiments/cycle-2/README.md)
