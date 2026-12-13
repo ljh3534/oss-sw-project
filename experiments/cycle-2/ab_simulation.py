@@ -1,9 +1,17 @@
-"""14일 A/B 테스트 '시뮬레이션'. 실제 트래픽이 아니다.
+"""10명 LLM 페르소나의 14일 A/B '시뮬레이션'. 실제 트래픽이 아니다.
 
-가정: 하루 노출 40명(15~65), 전환 확률 A=0.55, B=0.62 (가정값이며 근거 데이터는 없다).
+PATTERN = (주당 방문 횟수, A에서 계산까지 갈 확률, B에서 갈 확률, 계산 후 견적 복사 확률)
+값은 feedback.md 의 행동 패턴을 보고 LLM이 정한 가정이며 근거 데이터는 없다.
 할당은 앱과 같은 FNV-1a 해시(src/flags.ts, src/experiment.ts)를 쓴다.
 """
-import csv, math, pathlib, random
+import csv, pathlib, random
+
+PATTERN = {
+    "P01": (2, .60, .75, .0), "P02": (4, .70, .75, .1), "P03": (5, .80, .80, .7),
+    "P04": (4, .75, .80, .6), "P05": (3, .55, .65, .1), "P06": (2, .80, .80, .2),
+    "P07": (1, .45, .65, .0), "P08": (2, .60, .70, .2), "P09": (3, .65, .65, .3),
+    "P10": (2, .35, .55, .0),
+}
 
 def bucket(key):
     h = 0x811C9DC5
@@ -12,25 +20,28 @@ def bucket(key):
     return h % 100
 
 random.seed(42)
-rows, total = [], {"A": [0, 0], "B": [0, 0]}
+events = []
+total = {v: {"users": set(), "visits": 0, "calculated": 0, "copied": 0} for v in "AB"}
 for day in range(1, 15):
-    d = {"A": [0, 0], "B": [0, 0]}
-    for i in range(random.randint(15, 65)):
-        v = "A" if bucket(f"cta-copy:sim-{day}-{i}") < 50 else "B"
-        d[v][0] += 1
-        d[v][1] += random.random() < (0.55 if v == "A" else 0.62)
-    for v in "AB":
-        rows.append([day, v, *d[v]])
-        total[v][0] += d[v][0]
-        total[v][1] += d[v][1]
+    for user, (per_week, pa, pb, copy) in PATTERN.items():
+        if random.random() >= per_week / 7:
+            continue
+        v = "A" if bucket(f"cta-copy:{user}") < 50 else "B"
+        t = total[v]
+        t["users"].add(user)
+        t["visits"] += 1
+        events.append([day, user, v, "exposure"])
+        if random.random() < (pa if v == "A" else pb):
+            t["calculated"] += 1
+            events.append([day, user, v, "calculated"])
+            if random.random() < copy:
+                t["copied"] += 1
+                events.append([day, user, v, "quote_copied"])
 
-here = pathlib.Path(__file__).parent
-with open(here / "ab-simulated.csv", "w", newline="") as f:
+with open(pathlib.Path(__file__).parent / "ab-simulated.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["sim_day", "variant", "exposed", "calculated"])
-    w.writerows(rows)
+    w.writerow(["sim_day", "persona", "variant", "event"])
+    w.writerows(events)
 
-(na, ca), (nb, cb) = total["A"], total["B"]
-p = (ca + cb) / (na + nb)
-z = (cb / nb - ca / na) / math.sqrt(p * (1 - p) * (1 / na + 1 / nb))
-print(f"A {ca}/{na}={ca/na:.1%}  B {cb}/{nb}={cb/nb:.1%}  z={z:.2f}  p={math.erfc(abs(z)/math.sqrt(2)):.3f}")
+for v, t in total.items():
+    print(v, sorted(t["users"]), f"calc {t['calculated']}/{t['visits']}={t['calculated']/t['visits']:.1%}", f"copied {t['copied']}")
