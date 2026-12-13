@@ -55,6 +55,7 @@
 - Docker: [Dockerfile](../Dockerfile) · [docker.yml](../.github/workflows/docker.yml)
 - 의존성 보안: [dependabot.yml](../.github/dependabot.yml) · [자동 머지](../.github/workflows/dependabot-automerge.yml) · [npm audit 이슈 리포트](../.github/workflows/security-scan.yml)
 - 실행 결과: [npm 패키지 1.0.0 → 1.0.1](https://github.com/ljh3534/oss-sw-project/pkgs/npm/adprice-calculator) · [컨테이너 이미지](https://github.com/ljh3534/oss-sw-project/pkgs/container/oss-sw-project) · [보안 리포트 이슈](https://github.com/ljh3534/oss-sw-project/issues/44) · [자동 머지 예 #49](https://github.com/ljh3534/oss-sw-project/pull/49)
+- 로컬 실행 검증: [docker ps (healthy)](evidence/docker-ps.png) · [localhost:8080 화면](evidence/docker-localhost.webp)
 
 ## 10주차 — 멀티 플랫폼 배포 자동화
 - [배포 전략](deploy-strategy.md) · [vercel.json](../vercel.json) · [서버리스 health](../api/health.js) · [healthcheck.yml](../.github/workflows/healthcheck.yml)
